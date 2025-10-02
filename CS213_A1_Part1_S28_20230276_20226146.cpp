@@ -1,11 +1,11 @@
-// Main program with all image processing filters
-// User can select and run filters continuously until choosing to exit
+// assignment 1 part 1
+// amr yasser salah ibrahim : 20230276 did filters 4,5,6
+// Mahmoud Magdy teama : 20226146 did filters 1,2,3
 
 #include <iostream>
 using namespace std;
 #include "library/Image_Class.h"
 
-// Function declarations
 void grayscaleFilter();
 void blackWhiteFilter();
 void invertFilter();
@@ -61,7 +61,6 @@ int main() {
   return 0;
 }
 
-// Grayscale Filter Function
 void grayscaleFilter() {
   string filename;
   cout << "\n=== Grayscale Filter ===" << endl;
@@ -90,7 +89,6 @@ void grayscaleFilter() {
   cout << "Grayscale filter applied successfully!" << endl;
 }
 
-// Black & White Filter Function
 void blackWhiteFilter() {
   string filename;
   cout << "\n=== Black & White Filter ===" << endl;
@@ -126,7 +124,6 @@ void blackWhiteFilter() {
   cout << "Black & White filter applied successfully!" << endl;
 }
 
-// Invert Colors Filter Function
 void invertFilter() {
   string filename;
   cout << "\n=== Invert Colors Filter ===" << endl;
@@ -150,7 +147,6 @@ void invertFilter() {
   cout << "Invert colors filter applied successfully!" << endl;
 }
 
-// Flip Image Filter Function
 void flipFilter() {
   string filename;
   cout << "\n=== Flip Image Filter ===" << endl;
@@ -167,7 +163,6 @@ void flipFilter() {
   cin >> choice;
 
   if (choice == 1) {
-    // Horizontal flip (left-right)
     for (int i = 0; i < image.width / 2; i++) {
       for (int j = 0; j < image.height; j++) {
         for (int k = 0; k < image.channels; k++) {
@@ -179,7 +174,6 @@ void flipFilter() {
     }
     cout << "Image flipped horizontally!" << endl;
   } else if (choice == 2) {
-    // Vertical flip (top-bottom)
     for (int i = 0; i < image.width; i++) {
       for (int j = 0; j < image.height / 2; j++) {
         for (int k = 0; k < image.channels; k++) {
@@ -202,7 +196,6 @@ void flipFilter() {
   cout << "Flip filter applied successfully!" << endl;
 }
 
-// Merge Images Filter Function
 void mergeFilter() {
   string filename1, filename2;
   cout << "\n=== Merge Images Filter ===" << endl;
@@ -229,11 +222,9 @@ void mergeFilter() {
   Image mergedImage;
 
   if (choice == 1) {
-    // Resize smaller image to match larger image
     int maxWidth = max(image1.width, image2.width);
     int maxHeight = max(image1.height, image2.height);
 
-    // Resize image1 if needed
     if (image1.width != maxWidth || image1.height != maxHeight) {
       Image resized1(maxWidth, maxHeight);
       for (int i = 0; i < maxWidth; i++) {
@@ -248,7 +239,6 @@ void mergeFilter() {
       image1 = resized1;
     }
 
-    // Resize image2 if needed
     if (image2.width != maxWidth || image2.height != maxHeight) {
       Image resized2(maxWidth, maxHeight);
       for (int i = 0; i < maxWidth; i++) {
@@ -263,7 +253,6 @@ void mergeFilter() {
       image2 = resized2;
     }
 
-    // Create merged image
     mergedImage = Image(maxWidth, maxHeight);
     for (int i = 0; i < maxWidth; i++) {
       for (int j = 0; j < maxHeight; j++) {
@@ -275,7 +264,6 @@ void mergeFilter() {
     cout << "Images resized and merged! Final size: " << maxWidth << " x "
          << maxHeight << endl;
   } else if (choice == 2) {
-    // Merge common area (crop to smaller dimensions)
     int minWidth = min(image1.width, image2.width);
     int minHeight = min(image1.height, image2.height);
 
@@ -301,7 +289,6 @@ void mergeFilter() {
   cout << "Merge filter applied successfully!" << endl;
 }
 
-// Rotate Image Filter Function
 void rotateFilter() {
   string filename;
   cout << "\n=== Rotate Image Filter ===" << endl;
@@ -321,7 +308,6 @@ void rotateFilter() {
   Image rotatedImage;
 
   if (choice == 1) {
-    // 90° clockwise rotation
     rotatedImage = Image(image.height, image.width);
     for (int i = 0; i < image.width; i++) {
       for (int j = 0; j < image.height; j++) {
@@ -333,7 +319,6 @@ void rotateFilter() {
     cout << "Image rotated 90° clockwise! New size: " << image.height << " x "
          << image.width << endl;
   } else if (choice == 2) {
-    // 180° clockwise rotation
     rotatedImage = Image(image.width, image.height);
     for (int i = 0; i < image.width; i++) {
       for (int j = 0; j < image.height; j++) {
@@ -346,7 +331,6 @@ void rotateFilter() {
     cout << "Image rotated 180° clockwise! Size remains: " << image.width
          << " x " << image.height << endl;
   } else if (choice == 3) {
-    // 270° clockwise rotation (90° counter-clockwise)
     rotatedImage = Image(image.height, image.width);
     for (int i = 0; i < image.width; i++) {
       for (int j = 0; j < image.height; j++) {
